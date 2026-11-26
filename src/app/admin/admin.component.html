@@ -1,0 +1,10 @@
+<app-admin-header [sidenav]="sidenav"></app-admin-header>
+<mat-sidenav-container class="admin-container">
+  <mat-sidenav #sidenav mode="side" opened>
+    <app-admin-sidebar></app-admin-sidebar>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+<app-admin-footer></app-admin-footer>

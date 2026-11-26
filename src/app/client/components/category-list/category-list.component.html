@@ -1,0 +1,25 @@
+<!-- Volmy page header -->
+<div class="page-header text">
+  <h2>Категорії волонтерських товарів</h2>
+</div>
+<!-- Volmy page header -->
+
+<div class="category-list">
+  <!-- Volmy category-->
+  <div *ngFor="let category of categories" class="col-xl-3">
+    <div class="category card">
+      <a class="card-link" href="/product-list" title="{{category.name}}">
+        <div class="card-image-container">
+          <span class="card-badge">{{category.tag}}</span>
+          <img class="card-image" src="{{category.image}}"/>
+        </div>
+
+        <section class="content">
+          <h3 class="text link-click">{{category.name}}</h3>
+          <p class="text-сard">{{category.description}}</p>
+        </section>
+      </a>
+    </div>
+  </div>
+  <!-- Volmy category END-->
+</div>

@@ -1,0 +1,52 @@
+table,
+.form-fields {
+  width: 50%;
+}
+
+th.mat-sort-header-sorted {
+  color: black;
+}
+
+th.mat-column-action {
+  width: 100px;
+}
+
+th.mat-column-select {
+  width: 50px;
+}
+
+.search-icon {
+  font-size: 30px !important;
+}
+
+.pt10 {
+  padding-top: 10px;
+}
+
+.prl15 {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.mb5 {
+  margin-bottom: 5px;
+}
+
+.no-data-message {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  width: 50%;
+  color: rgba(0, 0, 0, 0.6); /* Material Design color style */
+}
+
+.no-data-icon {
+  font-size: 24px;
+  margin-top: -1px;
+}
+
+.paginator {
+  width: 50%;
+}
+

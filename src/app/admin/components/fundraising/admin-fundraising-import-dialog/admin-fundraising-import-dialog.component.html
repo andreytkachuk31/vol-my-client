@@ -1,0 +1,38 @@
+<div>
+  <h1 mat-dialog-title>Import fundraisings</h1>
+</div>
+
+<form novalidate [formGroup]="fundraisingImportForm" (ngSubmit)="onSubmit()">
+
+  <div mat-dialog-content>
+    <div fxLayout="row" fxLayoutAlign="space-between stretch" class="mb-3">
+      <div fxFlex="100">
+        <input type="file" class="file-input" (change)="chooseFile($event)" formControlName="file" accept=".xls,.xlsx" #fileUpload>
+        <div class="file-upload">
+          {{file?.name || "No file uploaded yet."}}
+          <button mat-mini-fab color="primary" class="upload-btn" (click)="fileUpload.click()">
+            <mat-icon>attach_file</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <div class="progress" *ngIf="progress">
+          <span>{{progress}}%</span>
+          <mat-progress-bar class="progress-bar" mode="determinate" [value]="progress"></mat-progress-bar>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div mat-dialog-actions style="float: right;">
+    <div>
+      <button class="dialog-btn" mat-raised-button color="primary" type="submit" [disabled]="fundraisingImportForm.invalid">Import</button>
+      <button class="dialog-btn" mat-raised-button type="button" (click)="closeDialog()">Cancel</button>
+    </div>
+  </div>
+
+</form>

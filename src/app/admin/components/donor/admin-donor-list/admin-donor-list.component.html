@@ -1,0 +1,97 @@
+<div class="mat-elevation-z8">
+  <div class="prl15 pt10">
+    <div fxLayout="row">
+      <div fxFlex="38">
+        <h2 class="mat-h2">Donors</h2>
+      </div>
+      <div fxLayoutAlign="center">
+        <div fxFlex="50">
+          <button mat-flat-button color="primary" (click)="addRow()">Add</button>
+        </div>
+        <div fxFlex="50">
+          <button mat-raised-button color="warn" (click)="deleteSelectedDonors()" [disabled]="selection.isEmpty()">Delete all
+          </button>
+        </div>
+      </div>
+    </div>
+    <div [hidden]="!isDonorDataSource()">
+      <div fxLayout="row">
+        <table mat-table [dataSource]="donorDataSource" matSort>
+          <ng-container matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-checkbox (change)="$event ? masterToggle() : null"
+                            [checked]="isAllSelected()">
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox (click)="$event.stopPropagation()"
+                            (change)="$event ? selection.toggle(row) : null"
+                            [checked]="selection.isSelected(row)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let donor">
+              <ng-container *ngIf="!isEditMode(donor); else nameEditMode">
+                {{ donor.name }}
+              </ng-container>
+              <ng-template #nameEditMode>
+                <mat-form-field>
+                  <input matInput type="text" [(ngModel)]="donor.name" required/>
+                </mat-form-field>
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="sum">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Sum</th>
+            <td mat-cell *matCellDef="let donor">
+              <ng-container *ngIf="!isEditMode(donor); else sumEditMode">
+                {{ donor.sum | number:'1.0-0' }}
+              </ng-container>
+              <ng-template #sumEditMode>
+                <mat-form-field>
+                  <input matInput type="text" [(ngModel)]="donor.sum" required/>
+                </mat-form-field>
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef>Action</th>
+            <td mat-cell *matCellDef="let donor">
+              <ng-container *ngIf="!isEditMode(donor); else actionEditMode">
+                <button mat-icon-button color="primary" (click)="editRow(donor)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteDonorById(donor.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </ng-container>
+              <ng-template #actionEditMode>
+                <button mat-icon-button color="primary" (click)="saveRow(donor)">
+                  <mat-icon>checked</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="cancelRow(donor)">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['select', 'name', 'sum', 'action']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['select', 'name', 'sum', 'action'];"></tr>
+        </table>
+      </div>
+      <mat-paginator class="paginator" [pageSize]="10" [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>
+    </div>
+    <div [hidden]="isDonorDataSource()">
+      <div class="no-data-message">
+        <mat-icon color="primary" class="no-data-icon">info</mat-icon>
+        <p>No donors!</p>
+      </div>
+    </div>
+  </div>
+</div>

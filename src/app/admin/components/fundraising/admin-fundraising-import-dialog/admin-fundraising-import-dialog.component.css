@@ -1,0 +1,11 @@
+mat-progress-bar {
+  height: 1em;
+}
+
+.file-input {
+  display: none;
+}
+
+.mb-3 {
+  margin-bottom: 1rem!important;
+}

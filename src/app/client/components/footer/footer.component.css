@@ -1,0 +1,101 @@
+a {
+  text-decoration: none;
+  outline: none
+}
+
+ol, ul {
+  list-style: none
+}
+
+.footer {
+  padding: 8px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap
+}
+
+.footer-main {
+  background-color: #2c2c2c;
+  color: #fff;
+  padding: 20px 20px 10px
+}
+
+.footer-left {
+  width: 450px;
+  margin-right: 140px
+}
+
+.footer-right {
+  width: 150px;
+  margin-left: auto
+}
+
+.footer-right-top {
+  margin-bottom: 30px
+}
+
+.footer-logo img {
+  margin-right: 18px;
+  width: 40px;
+  height: 40px
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 15px 30px;
+  flex-shrink: 0
+}
+
+.footer-nav-link {
+  color: #fff;
+  font-family: "e-Ukraine-Light", sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: -.02em;
+}
+
+.footer-nav-link:hover {
+  color: #4e51ff
+}
+
+.footer-fund-title {
+  color: #aab2ca;
+  margin-bottom: 16px
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+}
+
+.footer-social-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border: 1px solid #959595;
+  color: #959595;
+  font-size: 12px;
+  text-decoration: none;
+  margin-right: 1rem!important;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(170,178,202,.32)
+}
+
+.footer-copyright {
+  color: rgba(170,178,202,.64);
+  font-size: 14px;
+  line-height: 17px;
+  margin-right: auto;
+  font-family: "e-Ukraine-Light",sans-serif
+}
+

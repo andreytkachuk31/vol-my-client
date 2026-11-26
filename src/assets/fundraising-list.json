@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Пiкап 1.0",
+    "description": "Перший пiкап",
+    "image": "https://pritula-strapi.s3.eu-central-1.amazonaws.com/cut2_00_01_12_12_Still006_cbe0184bac.jpg",
+    "tag": "Вiйськовi",
+    "status": "Completed",
+    "progressPercent": 10,
+    "currentSum": 1130,
+    "totalSum": 170000
+  }
+]

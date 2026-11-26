@@ -1,0 +1,84 @@
+@font-face {
+  font-family: e-Ukraine-Light;
+  src: url(assets/fonts/e-Ukraine-Light.otf) format("opentype");
+}
+
+@font-face {
+  font-family: e-Ukraine-Medium;
+  src: url(assets/fonts/e-Ukraine-Medium.otf) format("opentype");
+}
+
+@font-face {
+  font-family: e-Ukraine-Regular;
+  src: url(assets/fonts/e-Ukraine-Regular.otf) format("opentype");
+}
+
+@font-face {
+  font-family: e-Ukraine-Thin;
+  src: url(assets/fonts/e-Ukraine-Thin.otf) format("opentype");
+}
+
+a {
+  text-decoration: none;
+}
+
+.page-header {
+  padding: 10px;
+  margin: 10px 0 15px;
+  text-align: center;
+  background: #e6e6e6;
+}
+
+
+.text {
+  font-family: "e-Ukraine-Light", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-small {
+  font-family: "e-Ukraine-Regular", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.text-сard {
+  font-family: "e-Ukraine-Thin", sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, .125)
+}
+
+.card-badge {
+  font-family: "e-Ukraine-Light", sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: black;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  background-color: #d3d3d3;
+}
+
+.col-xl-3 {
+  flex: 0 0 auto;
+  width: 25% !important;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

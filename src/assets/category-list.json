@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Дрони",
+    "description": "Дрони - це очі сучасної армії. Вони захищають позиції, розвідують, коригують, іноді роблять “смерть ворогам”, збивають ворожі дрони і навіть беруть у полон!",
+    "image": "https://pritula-strapi.s3.eu-central-1.amazonaws.com/cut2_00_01_12_12_Still006_cbe0184bac.jpg",
+    "tag": "Військові"
+  },
+  {
+    "name": "Оптика",
+    "description": "Оптика - це важливо в охороні своїх позицій, спостереженні за нейтральною зоною, переднім краєм та в розвідці.",
+    "image": "https://pritula-strapi.s3.eu-central-1.amazonaws.com/direction_3_2f6ed19efc.png",
+    "tag": "Військові"
+  },
+  {
+    "name": "Транспорт",
+    "description": "Автівка на передовій воює і рятує. Машини потрібні для рейдів мобільних груп та розвідки, доставки вантажів та евакуації поранених.",
+    "image": "https://carforhero.com/sites/default/files/styles/540x390/public/2.jpg?itok=VzLGEsfY",
+    "tag": "Військові"
+  },
+  {
+    "name": "Зв'язок",
+    "description": "Налагоджена оперативна, захищена комунікація підрозділів — це базова вимога для безпечної роботи бійців",
+    "image": "https://pritula-strapi.s3.eu-central-1.amazonaws.com/direction_5552d3a335.png",
+    "tag": "Військові"
+  }
+]

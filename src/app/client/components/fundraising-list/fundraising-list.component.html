@@ -1,0 +1,50 @@
+<!-- Volmy page header -->
+<div class="page-header text">
+  <h2>Волонтерські збори</h2>
+</div>
+<!-- Volmy page header -->
+
+<div class="fundraising-list">
+
+  <!-- Volmy fundraising-->
+  <div *ngFor="let fundraising of fundraisings" class="col-xl-3">
+    <article class="fundraising card">
+      <a class="card-link" href="/fundrising-detail" title="{{fundraising.name}}">
+        <div class="card-image-container">
+          <span class="card-badge">{{fundraising.tag}}</span>
+          <img class="card-image" src="{{fundraising.image}}"/>
+        </div>
+
+        <section class="content">
+          <h3 class="text link-click">{{fundraising.name}}</h3>
+          <p class="text-сard">{{fundraising.description}}</p>
+        </section>
+
+        <section class="fundraising-progress">
+          <div class="bar"></div>
+          <div class="stats">
+            <div class="amount">
+              <span>Зібрано</span>
+              <div>
+                <p class="h">{{fundraising.currentSum}} грн</p>
+              </div>
+            </div>
+            <div class="amount">
+              <span class="text-end">Залишилось зібрати</span>
+              <div>
+                <p class="h">{{fundraising.totalSum}} грн</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </a>
+      <div>
+        <button target="_self" class="base-btn-blue">
+          <span>Підтримати</span>
+        </button>
+      </div>
+    </article>
+  </div>
+  <!-- Volmy fundraising END-->
+
+</div>

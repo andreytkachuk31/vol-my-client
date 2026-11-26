@@ -1,0 +1,249 @@
+a {
+  text-decoration: none;
+}
+
+.projects-list {
+  justify-content: unset;
+  margin: 0 0 60px
+}
+
+.project-progress {
+  display: flex;
+  flex-flow: column nowrap
+}
+
+.project-progress .bar {
+  width: 100%;
+  height: 4px;
+  margin: 2px 0
+}
+
+.project-progress .stats {
+  display: flex;
+  justify-content: space-between
+}
+
+.project-progress .stats .amount {
+  display: flex;
+  flex-flow: column nowrap
+}
+
+.project-progress .stats .amount span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #787676
+}
+
+.project-progress .stats .amount div {
+  display: flex;
+  align-items: flex-end;
+  margin: 0 0 10px
+}
+
+.project-progress .stats .amount div p.h {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 4px 0 0
+}
+
+.project-progress .stats .amount div p.currency {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 23px;
+  text-transform: uppercase;
+  margin: 0
+}
+
+.project-wrapper {
+  display: flex
+}
+
+.project-wrapper .project-card {
+  min-width: 250px;
+  max-width: 300px;
+  width: 100%
+}
+
+.project-wrapper .project-card:hover {
+  box-shadow: 0 4px 12px rgba(91,119,66,.2)
+}
+
+.project-wrapper .project-card:hover h3 {
+  color: #5b7742
+}
+
+.project-wrapper .project-card .project-link {
+  display: flex;
+  flex-flow: column;
+  flex: 1 1 auto;
+  padding: 16px 16px 0;
+  color: #000;
+  cursor: pointer;
+  background: rgba(0,0,0,.04)
+}
+
+.project-wrapper .project-card .project-link>div {
+  position: relative
+}
+
+.project-wrapper .project-card .project-link:hover .green-hover-bg {
+  visibility: visible
+}
+
+.project-wrapper .project-card .project-link:hover img {
+  filter: grayscale(70%)
+}
+
+.project-wrapper .project-card .project-link .project-card-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1.7777777778;
+  width: 100%;
+  overflow: hidden
+}
+
+.project-wrapper .project-card .project-link .project-card-image img {
+  vertical-align: middle;
+  -o-object-fit: cover;
+  object-fit: cover;
+  width: 100%;
+  height: 100%
+}
+
+.project-wrapper .project-card .project-link .project-card-image .project-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2
+}
+
+.project-wrapper .project-card .project-link .content {
+  flex: 1 1 auto;
+  min-height: 146px;
+  overflow: hidden
+}
+
+.project-wrapper .project-card .project-link .content h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 22px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 8px 0;
+  text-align: center
+}
+
+.project-wrapper .project-card .project-link .content h3:focus {
+  transition: outline-color .3s
+}
+
+.project-wrapper .project-card .project-link .content h3:focus:focus-visible {
+  position: relative;
+  outline: 2px solid #425730;
+  outline-offset: 2px
+}
+
+.project-wrapper .project-card .project-link .content p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  height: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 16px
+}
+
+.project-wrapper .project-card .project-link .content.custom p {
+  -webkit-line-clamp: 6;
+  height: 130px
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.g-3, .gy-3 {
+  --bs-gutter-y: 1rem
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, .125)
+}
+
+.d-flex {
+  display: flex!important
+}
+
+.btn-heart>.text {
+  font-family: inherit;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  padding: 0 15px;
+  text-transform: uppercase
+}
+
+.row>* {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x)*0.5);
+  padding-left: calc(var(--bs-gutter-x)*0.5);
+  margin-top: var(--bs-gutter-y);
+}
+
+.badge {
+  font-family: "e-Ukraine-Light",sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: #959595;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.text-dark {
+  --bs-text-opacity: 1;
+  color: black;
+}
+
+.bg-dedicated {
+  --bs-bg-opacity: 1;
+  background-color: #d3d3d3;
+}
+
+.col-lg-4 {
+  flex: 0 0 auto;
+  width: 33.33333333%
+}
+
+@media (min-width: 1200px) {
+  .col-xl-3 {
+    flex: 0 0 auto;
+    width: 21% !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .col-md-6 {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+

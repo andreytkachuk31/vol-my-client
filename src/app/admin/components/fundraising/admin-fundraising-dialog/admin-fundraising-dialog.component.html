@@ -1,0 +1,93 @@
+<div>
+  <h1 mat-dialog-title>{{isNew() ? 'Add': 'Update'}} fundraising</h1>
+</div>
+
+<form novalidate [formGroup]="fundraisingForm" (ngSubmit)="onSubmit()" >
+
+  <div mat-dialog-content>
+    <div fxLayout="row" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;">
+          <input placeholder="Name" matInput formControlName="name">
+          <mat-error>
+            {{ errors['name'] }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;">
+          <textarea placeholder="Description" matInput formControlName="description"></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;">
+          <mat-select placeholder="Status" formControlName="status"  (selectionChange)="changeStatus($event)">
+            <mat-option value="Not Started">Not Started</mat-option>
+            <mat-option value="In progress">In progress</mat-option>
+            <mat-option value="Completed">Completed</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;">
+          <mat-select placeholder="Tag" formControlName="tag">
+            <mat-option value="Військовий">Військовий</mat-option>
+            <mat-option value="Гуманітарний">Гуманітарний</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;">
+          <input placeholder="Current Sum" matInput formControlName="currentSum">
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;">
+          <input placeholder="Total Sum" matInput formControlName="totalSum">
+          <mat-error>
+            {{ errors['totalSum'] }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div fxLayout="row wrap" fxLayoutAlign="space-between stretch">
+      <div fxFlex="100">
+        <mat-form-field style="width: 100%;" appearance="standard">
+          <mat-label>Start date - End date</mat-label>
+          <mat-date-range-input [rangePicker]="dateRangePicker">
+            <input matStartDate placeholder="Start date" formControlName="startDate">
+            <input matEndDate placeholder="End date" formControlName="endDate">
+          </mat-date-range-input>
+          <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matSuffix [for]="dateRangePicker"></mat-datepicker-toggle>
+          <mat-date-range-picker #dateRangePicker></mat-date-range-picker>
+        </mat-form-field>
+      </div>
+    </div>
+
+  </div>
+
+  <div mat-dialog-actions style="float: right;">
+    <div>
+      <button class="dialog-btn" mat-raised-button color="primary" type="submit" [disabled]="fundraisingForm.invalid">{{isNew() ? 'Add': 'Update'}}</button>
+      <button class="dialog-btn" mat-raised-button type="button" (click)="closeDialog()">Cancel</button>
+    </div>
+  </div>
+
+</form>

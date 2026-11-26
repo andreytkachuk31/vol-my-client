@@ -1,0 +1,21 @@
+<div class="projects-list row g-3 home-projects">
+
+  <!-- Volmy product-->
+  <div *ngFor="let product of products" class="col-sm col-md-6 col-lg-4 col-xl-3 project-wrapper">
+    <article class="project-card card  ">
+      <a class="project-link" href="/product-detail" title="Ліга аеророзвідки" tabindex="-1">
+        <div class="project-card-image">
+          <span class="badge bg-dedicated text-dark project-badge" aria-hidden="true">{{product.tag}}</span>
+          <div class="green-hover-bg"></div>
+          <img class="project-image card-img-top" src="{{product.image}}"/>
+        </div>
+
+        <section class="content 1">
+          <h3 class="link-click" tabindex="0" aria-label="Проєкт Ліга аеророзвідки з категорії Військові">{{product.name}}</h3>
+        </section>
+      </a>
+    </article>
+  </div>
+  <!-- Volmy product END-->
+
+</div>
