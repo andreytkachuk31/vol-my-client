@@ -7,7 +7,7 @@ import { ImportDetails } from "../../types/import.details.model";
 @Injectable({ providedIn: 'root' })
 export class FundraisingService {
 
-  private readonly fundraisingUrl = 'http://localhost:8081/fundraisings';
+  private readonly fundraisingUrl = 'http://localhost:8080/fundraisings';
 
   constructor(
     private readonly httpClient: HttpClient,

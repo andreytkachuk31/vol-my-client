@@ -1,8 +1,8 @@
 <div>
-  <h1 mat-dialog-title>Import fundraisings</h1>
+  <h1 mat-dialog-title>{{importSummary ? 'Import summary' : 'Import fundraisings'}}</h1>
 </div>
 
-<form novalidate [formGroup]="fundraisingImportForm" (ngSubmit)="onSubmit()">
+<form *ngIf="!importSummary" novalidate [formGroup]="fundraisingImportForm" (ngSubmit)="onSubmit()">
 
   <div mat-dialog-content>
     <div fxLayout="row" fxLayoutAlign="space-between stretch" class="mb-3">
@@ -10,7 +10,7 @@
         <input type="file" class="file-input" (change)="chooseFile($event)" formControlName="file" accept=".xls,.xlsx" #fileUpload>
         <div class="file-upload">
           {{file?.name || "No file uploaded yet."}}
-          <button mat-mini-fab color="primary" class="upload-btn" (click)="fileUpload.click()">
+          <button mat-mini-fab color="primary" class="upload-btn" type="button" [disabled]="isImporting" (click)="fileUpload.click()">
             <mat-icon>attach_file</mat-icon>
           </button>
         </div>
@@ -26,13 +26,25 @@
       </div>
     </div>
 
+    <p *ngIf="errorMessage" role="alert">{{errorMessage}}</p>
   </div>
 
   <div mat-dialog-actions style="float: right;">
     <div>
-      <button class="dialog-btn" mat-raised-button color="primary" type="submit" [disabled]="fundraisingImportForm.invalid">Import</button>
+      <button class="dialog-btn" mat-raised-button color="primary" type="submit" [disabled]="fundraisingImportForm.invalid || isImporting">Import</button>
       <button class="dialog-btn" mat-raised-button type="button" (click)="closeDialog()">Cancel</button>
     </div>
   </div>
 
 </form>
+
+<ng-container *ngIf="importSummary as summary">
+  <div mat-dialog-content>
+    <p>Total records processed: {{summary.totalRecords}}</p>
+    <p>Successfully imported records: {{summary.successfulRecords}}</p>
+    <p>Failed records: {{summary.failedRecords}}</p>
+  </div>
+  <div mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" type="button" (click)="closeDialog(summary.status)">Close</button>
+  </div>
+</ng-container>

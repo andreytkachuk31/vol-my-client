@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ErrorHandler, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { FundraisingService } from "../../../../shared/services/fundraising/fundraising.service";
 import { ImportDetails } from "../../../../shared/types/import.details.model";
 import { MatDialogRef } from "@angular/material/dialog";
+import { timer } from "rxjs";
+import { switchMap, takeUntil } from "rxjs/operators";
 
 @Component({
   selector: 'app-admin-fundraising-import-dialog',
@@ -18,10 +20,14 @@ export class AdminFundraisingImportDialogComponent implements OnInit {
   file?: File;
 
   progress = 0;
+  isImporting = false;
+  errorMessage = '';
+  importSummary?: ImportDetails;
 
   constructor(
     public dialogRef: MatDialogRef<AdminFundraisingImportDialogComponent>,
     public fundraisingService: FundraisingService,
+    private errorHandler: ErrorHandler,
   ) {
   }
 
@@ -33,9 +39,15 @@ export class AdminFundraisingImportDialogComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.file) {
-      this.fundraisingService.importFundraisings(this.file).subscribe((importId: string) => {
-        this.pollImportStatus(importId);
+    if (this.file && !this.isImporting) {
+      this.isImporting = true;
+      this.errorMessage = '';
+      this.progress = 0;
+      this.fundraisingService.importFundraisings(this.file).pipe(
+        takeUntil(this.dialogRef.beforeClosed())
+      ).subscribe({
+        next: (importId: string) => this.pollImportStatus(importId),
+        error: (error) => this.handleImportError(error, 'Unable to start the import. Please try again.'),
       });
     }
   }
@@ -45,14 +57,32 @@ export class AdminFundraisingImportDialogComponent implements OnInit {
   }
 
   private pollImportStatus(importId: string) {
-    const interval = setInterval(() => {
-      this.fundraisingService.getFundraisingImportStatus(importId).subscribe((importDetails: ImportDetails) => {
+    timer(1000).pipe(
+      switchMap(() => this.fundraisingService.getFundraisingImportStatus(importId)),
+      takeUntil(this.dialogRef.beforeClosed()),
+    ).subscribe({
+      next: (importDetails: ImportDetails) => {
         this.progress = importDetails.progress;
-        if (importDetails.status == 'SUCCESS' || importDetails.status == 'FAILED') {
-          clearInterval(interval);
+        if (importDetails.status === 'SUCCESS') {
+          this.isImporting = false;
+          this.importSummary = importDetails;
+        } else if (importDetails.status === 'FAILED') {
+          this.isImporting = false;
           this.closeDialog(importDetails.status);
+        } else {
+          this.pollImportStatus(importId);
         }
-      });
-    }, 1000)
+      },
+      error: (error) => this.handleImportError(
+        error,
+        'Unable to check import status. The import may still be running or completed; verify its result before importing again.'
+      ),
+    });
+  }
+
+  private handleImportError(error: unknown, message: string): void {
+    this.isImporting = false;
+    this.errorMessage = message;
+    this.errorHandler.handleError(error);
   }
 }
