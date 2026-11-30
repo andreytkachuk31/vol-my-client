@@ -1,27 +1,31 @@
 # VolMy
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.2.0.
+VolMy is an Angular single-page application for volunteer fundraising and donor management. It includes public fundraising and product views and an administrative area for managing fundraisings and donors.
 
-## Development server
+## Run locally
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Install Node.js and npm, then install the project dependencies and start the development server:
 
-## Code scaffolding
+```sh
+npm install
+npm start
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Open [http://localhost:4200/](http://localhost:4200/). The administrative area is available at [http://localhost:4200/admin](http://localhost:4200/admin).
 
-## Build
+The application calls local REST APIs at `http://localhost:8080/fundraisings` and `http://localhost:8080/donors`. Start compatible backend services to use API-backed features. These URLs are currently defined in the shared fundraising and donor services.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Build and test
 
-## Running unit tests
+```sh
+npm run build
+npm test
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+The production build is written to `dist/vol-my`. Tests run with Karma and Jasmine.
 
-## Running end-to-end tests
+## Project structure
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- `src/app/client/` — public-facing views.
+- `src/app/admin/` — administrative workflows.
+- `src/app/shared/` — shared services and types.
