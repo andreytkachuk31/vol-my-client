@@ -30,6 +30,7 @@ import {
   AdminFundraisingDialogComponent
 } from './components/fundraising/admin-fundraising-dialog/admin-fundraising-dialog.component';
 import { AdminDrawDialogComponent } from './components/draw/admin-draw-dialog/admin-draw-dialog.component';
+import { AdminStatisticsComponent } from './components/statistics/admin-statistics.component';
 import { MatPaginatorModule } from "@angular/material/paginator";
 import { MatSortModule } from "@angular/material/sort";
 import { MatDatepickerModule } from "@angular/material/datepicker";
@@ -52,6 +53,10 @@ const appRoutes: Routes = [
         path: 'donors',
         component: AdminDonorListComponent,
       },
+      {
+        path: 'statistics',
+        component: AdminStatisticsComponent,
+      },
     ],
   },
 ];
@@ -67,6 +72,7 @@ const appRoutes: Routes = [
     AdminFundraisingImportDialogComponent,
     AdminDonorListComponent,
     AdminDrawDialogComponent,
+    AdminStatisticsComponent,
   ],
   imports: [
     CommonModule,

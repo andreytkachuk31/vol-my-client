@@ -1,0 +1,43 @@
+<section class="statistics">
+  <h2 class="mat-h2">Statistics</h2>
+
+  <p *ngIf="loading" role="status">Loading statistics...</p>
+  <div *ngIf="error" role="alert">
+    <p>Unable to load statistics. Please try again.</p>
+    <button mat-flat-button color="primary" (click)="loadStatistics()">Retry</button>
+  </div>
+
+  <ng-container *ngIf="statistics as data">
+    <div class="summary">
+      <article class="widget mat-elevation-z2">
+        <h3>Fundraisings</h3>
+        <p>{{ data.totalFundraisings | number }}</p>
+      </article>
+      <article class="widget mat-elevation-z2">
+        <h3>Donors</h3>
+        <p>{{ data.totalDonors | number }}</p>
+      </article>
+      <article class="widget mat-elevation-z2">
+        <h3>Total raised</h3>
+        <p *ngIf="data.totalRaised !== null; else unavailable">{{ data.totalRaised | number:'1.0-2' }} ₴</p>
+        <ng-template #unavailable>
+          <p>Unavailable</p>
+          <small>Some fundraising amounts are unavailable.</small>
+        </ng-template>
+      </article>
+    </div>
+
+    <article class="widget top-donors mat-elevation-z2">
+      <h3>Top 5 donors</h3>
+      <ol *ngIf="data.topDonors.length; else noDonors">
+        <li *ngFor="let donor of data.topDonors">
+          <div class="donor">
+            <span>{{ donor.name }}</span>
+            <span>{{ donor.sum | number:'1.0-2' }} ₴</span>
+          </div>
+        </li>
+      </ol>
+      <ng-template #noDonors><p>No donors to rank.</p></ng-template>
+    </article>
+  </ng-container>
+</section>
