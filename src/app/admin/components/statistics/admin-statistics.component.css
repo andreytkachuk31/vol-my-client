@@ -1,0 +1,43 @@
+.statistics {
+  padding: 16px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.widget {
+  background: white;
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.widget h3 {
+  margin: 0 0 12px;
+}
+
+.summary p {
+  font-size: 24px;
+  margin: 0;
+}
+
+.top-donors {
+  margin-top: 16px;
+}
+
+.top-donors ol {
+  margin-bottom: 0;
+  padding-left: 24px;
+}
+
+.top-donors li {
+  padding: 8px 0;
+}
+
+.donor {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
